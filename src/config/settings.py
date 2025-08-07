@@ -34,7 +34,10 @@ ALLOWED_HOSTS = list(map(str.strip, allowed_hosts.split(",")))
 
 # Application definitions
 INSTALLED_APPS = [
+    "rest_framework",
     "pages.apps.PagesConfig",
+    "ehoundexpress.apps.EhoundexpressConfig",
+    "api.apps.ApiConfig",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",

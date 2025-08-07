@@ -22,6 +22,8 @@ from django.urls import include, path
 urlpatterns = [
     path("up/", include("up.urls")),
     path("", include("pages.urls")),
+    path("ehoundexpress/",include("ehoundexpress.urls")),
+    path("api/",include("api.urls")),
     path("admin/", admin.site.urls),
 ]
 if not settings.TESTING:
