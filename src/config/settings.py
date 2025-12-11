@@ -15,7 +15,11 @@ import socket
 import sys
 from pathlib import Path
 
-from distutils.util import strtobool
+
+from distutils.util import strtobool 
+
+"""from setuptools import strtobool """
+
 
 # Build paths inside the project like this: BASE_DIR / "subdir".
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -24,7 +28,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ["SECRET_KEY"]
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = bool(strtobool(os.getenv("DEBUG", "false")))
+#DEBUG = True
+DEBUG = bool(strtobool(os.getenv("DEBUG", "true")))
 
 TESTING = "test" in sys.argv
 
@@ -44,7 +49,19 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "corsheaders",
+#   'corsheaders',
 ]
+
+REST_FRAMEWORK = {
+        'DEFAULT_PARSER_CLASSES': [
+            'rest_framework.parsers.JSONParser',
+            'rest_framework.parsers.FormParser',
+            'rest_framework.parsers.MultiPartParser',
+            # Add other parsers if needed, e.g., 'rest_framework.parsers.FormParser'
+        ]
+}
+
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -55,7 +72,16 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    'corsheaders.middleware.CorsMiddleware',
 ]
+
+CORS_ORIGIN_ALLOW_ALL = True
+
+#CORS_ALLOWED_ORIGINS = [
+#   "http://127.0.0.1:5500",
+    
+        # Añade todos los orígenes que necesites
+#]
 
 if not TESTING:
     INSTALLED_APPS = [*INSTALLED_APPS, "debug_toolbar"]

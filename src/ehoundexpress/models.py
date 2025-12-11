@@ -10,8 +10,8 @@ class Guia(models.Model):
     updatedAt       = models.DateTimeField(auto_now=True)
     currentStatus   = models.CharField(max_length=20)
 
-#    def __str__(self):
-#        return self.id
+    def __str__(self):
+        return self.id
 
 class Estatus(models.Model):
     id              = models.IntegerField(primary_key=True)

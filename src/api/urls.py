@@ -1,16 +1,20 @@
 from django.urls import path, include
 #from rest_framework import routers
-from .views import NewGuiaAPIView, ListGuiaAPIView,UpdateGuiaAPIView,DeleteGuiaAPIView
+
+from api.views import NewGuiaAPIView
+#from api.views import NewGuiaAPIView
+
 
 #router = routers.DefaultRouter()
 #router.register(r'guias', views.GuiaViewSet)
 ##router.register(r'crear-guia', views.GuiaCreate)
 
 urlpatterns = [
-    path('crear-guia/', NewGuiaAPIView.as_view(), name='crea-guia'),
-    path('obtener-guias/', ListGuiaAPIView.as_view(), name='obtener-guias'),
-    path('actualizar-guia/<int:pk>', UpdateGuiaAPIView.as_view(), name='actualizar-guia'),
-    path('eliminar-guia/<int:pk>', DeleteGuiaAPIView.as_view(), name='eliminar-guia')
+ #   path('crear-guia/', NewGuiaAPIView, name='crea-guia'),
+    path('crear-guia/', NewGuiaAPIView, name='crear-guia'),
+ #   path('obtener-guias/', ListGuiaAPIView.as_view(), name='obtener-guias'),
+ #   path('actualizar-guia/<int:pk>', UpdateGuiaAPIView.as_view(), name='actualizar-guia'),
+ #   path('eliminar-guia/<int:pk>', DeleteGuiaAPIView.as_view(), name='eliminar-guia')
 ]
 
 #from django.urls                    import path

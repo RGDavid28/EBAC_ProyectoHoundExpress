@@ -1,50 +1,36 @@
-from rest_framework import viewsets,status
-from rest_framework.views import APIView
+from rest_framework.decorators import api_view
 from rest_framework.response import Response
-from django.shortcuts import get_object_or_404
-
+from django.http import JsonResponse
+from rest_framework import status
 from ehoundexpress.models import Guia
 from .serializers import GuiaSerializer
+import json
+import traceback
+from rest_framework.parsers import JSONParser, FormParser, MultiPartParser
 
-class NewGuiaAPIView(APIView):
-    def post(self, request):
-        try:
-            serializer = GuiaSerializer(data=request.data)
-            if serializer.is_valid():
-                serializer.save()
-                return Response({"mensaje":"Dato Creados"}, status=status.HTTP_201_CREATED)
-        except Exception as e:
-            print(str(e))
-            return Response({"mensaje":"Datos NO Creados"}, status=status.HTTP_400_BAD_REQUEST)
 
-class ListGuiaAPIView(APIView):
-    def get(self,request):
-        try:
-            lista_guias = Guia.objects.filter()
-            serializer = GuiaSerializer(lista_guias, many=True)
-            return Response(serializer.data, status=status.HTTP_200_OK)
-        except Exception as e:
-            print(str(e))
-            return Response({"mensaje":str(e)}, status=status.HTTP_400_BAD_REQUEST)
+@api_view(['POST'])
+def NewGuiaAPIView(request):
+    parser_classes = [JSONParser, FormParser, MultiPartParser]
 
-class UpdateGuiaAPIView(APIView):
-    def patch(self, request, pk=None):
-        try:
-            guia = get_object_or_404(Guia, pk=pk)
-            serializer = GuiaSerializer(guia, data=request.data, partial=True)
-            if serializer.is_valid():
-                serializer.save()
-                return Response(serializer.data,status=status.HTTP_200_OK)
-        except Exception as e:
-            print(str(e))
-            return Response({"mensaje":str(e)}, status=status.HTTP_400_BAD_REQUEST)
+    try:
+        data            = json.loads(request.body)
+        id              = data.get('id')
+        trackingNumber  = data.get('trackingNumber')
+        origin          = data.get('origin')
+        destination     = data.get('destination')
+        currentStatus   = data.get('currentStatus')
 
-class DeleteGuiaAPIView(APIView):
-    def delete(self, request, pk=None):
-        try:
-            guia = get_object_or_404(Guia, pk=pk)
-            guia.delete()
-            return Response({"mensaje":"Eliminado"},status=status.HTTP_200_OK)
-        except Exception as e:
-            print(str(e))
-            return Response({"mensaje":str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        if id and trackingNumber is not None:
+            print(id)
+            print(trackingNumber)
+            guia = Guia.objects.create(id=id, trackingNumber=trackingNumber,origin=origin,destination=destination, currentStatus=currentStatus)
+            # Formatea y obtén el traceback completo
+            return JsonResponse({'status': 'ok', 'mensaje': 'Guía creada exitosamente'},status=201)
+#            return JsonResponse({'id': str(guia.id), 'trackingNumber': guia.trackingNumber, 'origin':guia.origin, 'destination':guia.destination, 'currentStatus':guia.currentStatus}, status=status.HTTP_201_CREATED)
+        else:
+            return JsonResponse({'error': 'Id and trackingNumbre are required'}, status=405)
+    except json.JSONDecodeError:
+            return JsonResponse({'error': 'Invalid request'}, status=405)
+    except Exception as e:
+           return JsonResponse({'error': str(e)}, status=500)
