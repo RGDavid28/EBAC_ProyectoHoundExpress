@@ -8,7 +8,7 @@ import json
 import traceback
 from rest_framework.parsers import JSONParser, FormParser, MultiPartParser
 
-
+# Alta de un producto
 @api_view(['POST'])
 def NewGuiaAPIView(request):
     parser_classes = [JSONParser, FormParser, MultiPartParser]
