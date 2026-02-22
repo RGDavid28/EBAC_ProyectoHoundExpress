@@ -1,8 +1,7 @@
 from rest_framework import serializers
-from ehoundexpress.models import Guia
+from ehoundexpress.models import GuiaE
 
 class GuiaSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Guia
-#        fields = '__all__'
-        fields = ['id', 'trackingNumber', 'origin', 'destination', 'currentStatus'] 
+        model = GuiaE
+        fields = '__all__'

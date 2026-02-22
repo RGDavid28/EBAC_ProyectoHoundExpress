@@ -40,6 +40,7 @@ ALLOWED_HOSTS = list(map(str.strip, allowed_hosts.split(",")))
 # Application definitions
 INSTALLED_APPS = [
     "rest_framework",
+    "corsheaders",
     "pages.apps.PagesConfig",
     "ehoundexpress.apps.EhoundexpressConfig",
     "api.apps.ApiConfig",
@@ -49,7 +50,6 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "corsheaders",
 #   'corsheaders',
 ]
 
@@ -64,24 +64,26 @@ REST_FRAMEWORK = {
 
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
+    "django.middleware.common.CommonMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
-    "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    'corsheaders.middleware.CorsMiddleware',
 ]
 
-CORS_ORIGIN_ALLOW_ALL = True
+#CORS_ORIGIN_ALLOW_ALL = True
 
-#CORS_ALLOWED_ORIGINS = [
-#   "http://127.0.0.1:5500",
+CORS_ALLOWED_ORIGINS = [
+  "http://localhost:5173",  # Puerto por defecto en vite
+  "http://localhost:5500",
+  "http://127.0.0.1:5500",
     
         # Añade todos los orígenes que necesites
-#]
+]
 
 if not TESTING:
     INSTALLED_APPS = [*INSTALLED_APPS, "debug_toolbar"]
@@ -92,8 +94,7 @@ if not TESTING:
 
 ROOT_URLCONF = "config.urls"
 
-# Starting with Django 4.1+ we need to pick which template loaders to use
-# based on our environment since 4.1+ will cache templates by default.
+
 default_loaders = [
     "django.template.loaders.filesystem.Loader",
     "django.template.loaders.app_directories.Loader",

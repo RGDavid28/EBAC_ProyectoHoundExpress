@@ -1,6 +1,21 @@
 from django.db import models
 
 # Create your models here.
+class GuiaE(models.Model):
+    numeroGuia = models.CharField(max_length=50, unique=True)
+    remitente = models.CharField(max_length=100)
+    destinatario = models.CharField(max_length=100)
+    origen = models.CharField(max_length=100)
+    destino = models.CharField(max_length=100)
+    peso = models.FloatField()
+    fecha = models.DateField()
+    estado = models.CharField(max_length=50)
+
+    def __str__(self):
+        return self.numeroGuia
+
+
+
 class Guia(models.Model):
     id              = models.IntegerField(primary_key=True)
     trackingNumber  = models.CharField(max_length=15)
@@ -15,7 +30,9 @@ class Guia(models.Model):
 
 class Estatus(models.Model):
     id              = models.IntegerField(primary_key=True)
+ #   numeroGuia = models.CharField(max_length=50, unique=True)
     guideId         = models.IntegerField()
+#   estado = models.CharField(max_length=50)
     status          = models.CharField(max_length=20)
     timestamp       = models.DateTimeField(auto_now=True)
     updatedBy       = models.CharField(max_length=20)
